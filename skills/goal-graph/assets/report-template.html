@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal graph: {{TITLE}}</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2327;--mute:#5d6770;--line:#d9d6cc;--ok:#1f7a4d;--okbg:#e3f3ea;--bad:#a8321f;--badbg:#f9e4df;--mid:#8a6100;--midbg:#fbf0d2;--todo:#eceae3;--acc:#234e70}
+@media (prefers-color-scheme:dark){:root{--bg:#15181b;--card:#1e2327;--ink:#e8e6e1;--mute:#a1a9b0;--line:#343b42;--ok:#6fd3a0;--okbg:#17392a;--bad:#ff9d8a;--badbg:#45201a;--mid:#f0c868;--midbg:#3d3112;--todo:#2a3036;--acc:#8fc1ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.7rem;line-height:1.25;margin:.3em 0 .2em;text-wrap:balance}
+h2{font-size:1.05rem;margin:2.2em 0 .6em;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
+.goal{color:var(--mute);margin:0}
+.top{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:600;background:var(--todo)}
+.pill.met,.pill.pass{background:var(--okbg);color:var(--ok)}
+.pill.partly,.pill.partial{background:var(--midbg);color:var(--mid)}
+.pill.notmet,.pill.fail{background:var(--badbg);color:var(--bad)}
+.stop{color:var(--mute);margin:.6em 0 0}
+.next{margin:.8em 0 0;padding-top:.8em;border-top:1px solid var(--line)}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+svg{display:block;min-width:560px;width:100%;height:auto;padding:8px}
+.node{stroke:var(--line);stroke-width:1.5;fill:var(--todo)}
+.node.ok{fill:var(--okbg);stroke:var(--ok)}
+.node.bad{fill:var(--badbg);stroke:var(--bad)}
+.node.skip{stroke-dasharray:4 3}
+.nl{font:600 13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.ns{font:11px system-ui,sans-serif;fill:var(--mute);text-anchor:middle}
+.edge{stroke:var(--mute);stroke-width:1.4;fill:none}
+.edge.back{stroke-dasharray:5 4;stroke:var(--acc)}
+.arrow{fill:var(--mute)}
+.key{color:var(--mute);font-size:.85rem;padding:0 14px 12px}
+ul{margin:.3em 0;padding-left:1.2em}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:.85rem;white-space:pre-wrap}
+code{font-size:.9em}
+footer{color:var(--mute);font-size:.8rem;margin-top:2.5em}
+.usercheck{margin:12px 0;padding:10px 14px;border-left:4px solid #b7791f;background:#fffaf0}
+.usercheck code{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<section class="top">
+  <span class="pill {{OUTCOME_CLASS}}">Request {{OUTCOME}}</span>
+  <h1>{{HEADLINE}}</h1>
+  <p class="goal">You asked: <q>{{REQUEST}}</q></p>
+  <p class="goal">Does the result fit what you asked? <span class="pill {{FIT_CLASS}}">{{FIT}}</span> {{FIT_EVIDENCE}}</p>
+  <p class="goal">Goal as the run read it: {{GOAL}}</p>
+  <p class="stop">{{STOP}}</p>
+  <p class="next"><strong>Next:</strong> {{NEXT}}</p>
+  {{USER_CHECKS}}
+  <h2>How the run went</h2>
+  <div class="wrap"><table><tbody>{{DIMENSIONS}}</tbody></table></div>
+</section>
+
+<h2>Done tests</h2>
+<div class="wrap"><table>
+<thead><tr><th>#</th><th>Test</th><th>Result</th><th>Evidence</th></tr></thead>
+<tbody>{{TESTS}}</tbody>
+</table></div>
+
+<h2>The graph</h2>
+<div class="wrap">{{GRAPH}}
+<p class="key">Read left to right. Solid arrows: this step needs that one finished first. Dashed arrows: where work is sent back when a check fails. Steps stacked in one column run side by side. Hover a step for its job.</p></div>
+
+<h2>Every pass</h2>
+<div class="wrap"><table>
+<thead><tr><th>Time (UTC)</th><th>Block</th><th>Verdict</th><th>Pass</th><th>Score</th><th>Checker's note</th></tr></thead>
+<tbody>{{LEDGER}}</tbody>
+</table></div>
+
+<h2>Limits</h2>
+<ul>{{LIMITS}}</ul>
+
+<h2>Changed during the run</h2>
+<ul>{{CHANGED}}</ul>
+
+<h2>Result files</h2>
+<ul>{{FILES}}</ul>
+
+<h2>The card</h2>
+<pre>{{CARD}}</pre>
+
+<footer>Made by goal-graph, {{MADE}}.</footer>
+<p style="text-align:center;font-size:12px;opacity:.7;margin:32px 16px">Created with AI using the Goal Graph skill. Download it at <a href="https://trivr.com/ai-skills/goal-graph">trivr.com/ai-skills/goal-graph</a></p>
+</main>
+</body>
+</html>

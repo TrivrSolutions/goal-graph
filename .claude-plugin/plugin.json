@@ -1,0 +1,14 @@
+{
+  "name": "goal-graph",
+  "displayName": "Goal Graph",
+  "version": "1.0",
+  "description": "Give your AI a goal. Get a result you can verify. Goal Graph plans the work, checks it, fixes what's wrong and tells you what's proven.",
+  "author": {
+    "name": "Trivr Solutions LLC",
+    "url": "https://www.trivr.com"
+  },
+  "homepage": "https://www.trivr.com/ai-skills/goal-graph",
+  "repository": "https://github.com/TrivrSolutions/goal-graph",
+  "license": "CC-BY-NC-4.0",
+  "keywords": ["agent-skills", "claude-code", "subagents", "verification", "agent-loops"]
+}

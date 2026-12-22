@@ -1,0 +1,14 @@
+{
+  "name": "trivr-goal-graph",
+  "description": "Goal Graph, a free skill from Trivr Solutions LLC",
+  "owner": {
+    "name": "Trivr Solutions LLC"
+  },
+  "plugins": [
+    {
+      "name": "goal-graph",
+      "source": "./",
+      "description": "Give your AI a goal. Get a result you can verify."
+    }
+  ]
+}
